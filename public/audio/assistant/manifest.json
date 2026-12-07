@@ -1,0 +1,16 @@
+{
+  "voiceProfileVersion": "v4-acessibilidade-neutra-nativa",
+  "generatedAt": "2026-12-07T17:36:01.882Z",
+  "files": {
+    "presentation": "/audio/assistant/presentation.wav",
+    "menu_main": "/audio/assistant/menu_main.wav",
+    "almoco_pratos": "/audio/assistant/almoco_pratos.wav",
+    "almoco_arroz": "/audio/assistant/almoco_arroz.wav",
+    "almoco_guarnicao": "/audio/assistant/almoco_guarnicao.wav",
+    "almoco_acompanhamentos": "/audio/assistant/almoco_acompanhamentos.wav",
+    "porcoes": "/audio/assistant/porcoes.wav",
+    "bebidas": "/audio/assistant/bebidas.wav",
+    "pos_selecao": "/audio/assistant/pos_selecao.wav",
+    "finalize_talheres": "/audio/assistant/finalize_talheres.wav"
+  }
+}

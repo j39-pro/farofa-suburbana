@@ -1,0 +1,858 @@
+{
+  "entities": {
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Configurações cadastrais, logo, PIX e dados de contato da Farofa Suburbana.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subtitle": { "type": "string", "maxLength": 120 },
+        "logoUrl": { "type": "string", "maxLength": 450000 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "whatsapp": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "whatsappDigits": { "type": "string", "minLength": 8, "maxLength": 25 },
+        "instagram": { "type": "string", "maxLength": 80 },
+        "hours": { "type": "string", "maxLength": 80 },
+        "pixKey": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "pixHolder": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "pixBank": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "pixEnabled": { "type": "boolean", "description": "Controla se o pagamento via PIX está ativo ou temporariamente desativado no checkout." },
+        "defaultDeliveryFee": { "type": "number" },
+        "dailyCapacityTarget": { "type": "number" },
+        "ownerPhone": { "type": "string", "maxLength": 25 },
+        "ownerEmails": { "type": "array" },
+        "staffJobTitles": { "type": "array" },
+        "blockScreenCapture": { "type": "boolean" },
+        "publicAppUrl": { "type": "string", "maxLength": 240, "description": "Link público oficial editável do app (deve conter farofasuburbana)." },
+        "promoCoupons": { "type": "array", "description": "Cupons promocionais ativos/pausados gerenciados pelo administrador (máx. 12)." },
+        "sharedDeliveryConfig": { "type": "object", "description": "Configuração editável de Entrega Compartilhada (regras de taxa, janela, limite da bag e até 40 empresas parceiras)." },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["storeName", "address", "whatsapp", "pixKey", "pixHolder", "pixBank", "defaultDeliveryFee", "updatedAt"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Item do cardápio digital (prato, porção ou bebida).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 300 },
+        "category": { "type": "string", "enum": ["prato", "porcao", "bebida"] },
+        "subCategory": { "type": "string", "maxLength": 60 },
+        "price": { "type": "number" },
+        "image": { "type": "string", "maxLength": 450000 },
+        "promoBadge": { "type": "string", "maxLength": 24, "description": "Selo curto opcional de destaque exibido no card sem alterar a foto original (ex.: PROMOÇÃO, OFERTA DE HOJE, NOVIDADE)." },
+        "isSpecial": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "quantity": { "type": "number" },
+        "sundayQuantity": { "type": "number" },
+        "lunchDailyLimit": { "type": "number" },
+        "sundayDailyLimit": { "type": "number" },
+        "sortOrder": { "type": "number" },
+        "imageUpdatedAt": { "type": "string", "format": "date-time", "description": "Timestamp do último ajuste/enquadramento de imagem." },
+        "imageUpdatedByUid": { "type": "string", "maxLength": 128, "description": "UID do usuário que realizou o último ajuste de imagem." },
+        "imageUpdatedByName": { "type": "string", "maxLength": 120, "description": "Nome do gestor que realizou o último ajuste de imagem." },
+        "imageUpdatedByEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category", "price", "active", "updatedAt"]
+    },
+    "DeliveryZone": {
+      "title": "DeliveryZone",
+      "description": "Cadastro de bairro, ruas atendidas e taxa de entrega.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "neighborhood": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "streets": { "type": "string", "maxLength": 400 },
+        "fee": { "type": "number" },
+        "freeDeliveryMinSubtotal": { "type": "number", "description": "Valor mínimo em itens para liberar frete grátis promocional no bairro (0 = desativado)." },
+        "estimatedMinutes": { "type": "number" },
+        "serviceMode": { "type": "string", "enum": ["normal", "ponto_encontro", "nao_atendida"], "description": "Modo operacional discreto de entrega no bairro." },
+        "courierGuidance": { "type": "string", "maxLength": 240, "description": "Orientação operacional interna neutra para o entregador (nunca exibida ao cliente)." },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedByUid": { "type": "string", "maxLength": 128 },
+        "updatedByName": { "type": "string", "maxLength": 120 },
+        "updatedByEmail": { "type": "string", "maxLength": 160 }
+      },
+      "required": ["id", "neighborhood", "fee", "active", "updatedAt"]
+    },
+    "DeliveryLocation": {
+      "title": "DeliveryLocation",
+      "description": "Logradouro ou local vinculado a um bairro com herança de taxa ou taxa individual.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "zoneId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "neighborhood": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "reference": { "type": "string", "maxLength": 240 },
+        "ceps": { "type": "array", "description": "CEPs oficiais vinculados ao endereço (máx. 10 itens de até 12 caracteres, ex.: 20973-011)." },
+        "aliases": { "type": "array", "description": "Apelidos e formas alternativas de busca do mesmo endereço canônico (máx. 30 itens de até 120 caracteres)." },
+        "defaultNumber": { "type": "string", "maxLength": 24, "description": "Número predial padrão sugerido ao selecionar o logradouro (ex.: 1501)." },
+        "complexStructure": { "type": "object", "description": "Estrutura interna de conjunto habitacional (números oficiais, quadras/entradas, blocos, escadas e andares)." },
+        "locationType": { "type": "string", "enum": ["rua", "beco", "travessa", "avenida", "praca", "comunidade", "conjunto", "empresa", "outro"] },
+        "classification": { "type": "string", "maxLength": 100, "description": "Classificação ou nome da empresa/região (ex.: Mandela 1, Embratel, Fiocruz)." },
+        "subClassification": { "type": "string", "maxLength": 100, "description": "Subclassificação do local (ex.: Ruas, Quadras, Unidade / Departamento, Pavilhão)." },
+        "subSectors": { "type": "array", "description": "Subseções / departamentos / subáreas vinculadas ao local ou setor da empresa (máx. 30)." },
+        "serviceMode": { "type": "string", "enum": ["normal", "ponto_encontro", "nao_atendida"], "description": "Modo operacional discreto de entrega para este endereço (sobrescreve o padrão do bairro)." },
+        "courierGuidance": { "type": "string", "maxLength": 240, "description": "Orientação operacional interna neutra para o entregador (nunca exibida ao cliente)." },
+        "usesZoneDefaultFee": { "type": "boolean" },
+        "individualFee": { "type": "number" },
+        "effectiveFee": { "type": "number" },
+        "active": { "type": "boolean" },
+        "reviewPending": { "type": "boolean" },
+        "reviewNote": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedByUid": { "type": "string", "maxLength": 128 },
+        "updatedByName": { "type": "string", "maxLength": 120 },
+        "updatedByEmail": { "type": "string", "maxLength": 160 }
+      },
+      "required": ["id", "zoneId", "neighborhood", "name", "locationType", "usesZoneDefaultFee", "effectiveFee", "active", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Membro autorizado da equipe (Administrador ou Funcionário).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "additionalEmails": { "type": "array", "description": "E-mails adicionais vinculados ao mesmo colaborador (máx. 6)." },
+        "phone": { "type": "string", "maxLength": 40 },
+        "additionalPhones": { "type": "array", "description": "Celulares adicionais vinculados ao mesmo colaborador (máx. 6)." },
+        "loginPasswordEnabled": { "type": "boolean", "description": "Indica se o login individual por e-mail/celular e senha está ativo no servidor." },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "funcionario"] },
+        "jobTitle": { "type": "string", "maxLength": 80 },
+        "additionalJobTitles": { "type": "array", "description": "Funções/cargos adicionais na ordem de hierarquia tipográfica (máx. 6)." },
+        "canOrders": { "type": "boolean" },
+        "canKitchen": { "type": "boolean" },
+        "canDelivery": { "type": "boolean" },
+        "canFinance": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "hasCnh": { "type": "boolean" },
+        "photoUrl": { "type": "string", "maxLength": 450000 },
+        "plate": { "type": "string", "maxLength": 20 },
+        "rg": { "type": "string", "maxLength": 30 },
+        "cpf": { "type": "string", "maxLength": 20 },
+        "cnh": { "type": "string", "maxLength": 30 },
+        "cnhCategory": { "type": "string", "maxLength": 10 },
+        "cnhValidity": { "type": "string", "maxLength": 20 },
+        "cnhFirstLicense": { "type": "string", "maxLength": 20 },
+        "cnhObservations": { "type": "string", "maxLength": 180 },
+        "signatureName": { "type": "string", "maxLength": 100 },
+        "holderSignatureMode": { "type": "string", "enum": ["caneta_impressa", "desenhada"] },
+        "holderSignatureDataUrl": { "type": "string", "maxLength": 120000 },
+        "credentialIssuedAt": { "type": "string", "maxLength": 20 },
+        "credentialLastPrintedAt": { "type": "string", "maxLength": 32 },
+        "credentialRevoked": { "type": "boolean" },
+        "credentialRevokedAt": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "active", "updatedAt"]
+    },
+    "StaffInvite": {
+      "title": "StaffInvite",
+      "description": "Pré-autorização de funcionário ou administrador por e-mail.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "additionalEmails": { "type": "array", "description": "E-mails adicionais do mesmo colaborador (máx. 6)." },
+        "phone": { "type": "string", "maxLength": 40 },
+        "additionalPhones": { "type": "array", "description": "Celulares adicionais do mesmo colaborador (máx. 6)." },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "funcionario"] },
+        "jobTitle": { "type": "string", "maxLength": 80 },
+        "additionalJobTitles": { "type": "array", "description": "Funções/cargos adicionais do colaborador (máx. 6)." },
+        "canOrders": { "type": "boolean" },
+        "canKitchen": { "type": "boolean" },
+        "canDelivery": { "type": "boolean" },
+        "canFinance": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "name", "role", "active", "updatedAt"]
+    },
+    "Courier": {
+      "title": "Courier",
+      "description": "Entregador motociclista vinculado à operação diária.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 160 },
+        "additionalEmails": { "type": "array", "description": "E-mails adicionais do entregador (máx. 6)." },
+        "phone": { "type": "string", "maxLength": 40 },
+        "additionalPhones": { "type": "array", "description": "Celulares adicionais do entregador (máx. 6)." },
+        "loginPasswordEnabled": { "type": "boolean" },
+        "plate": { "type": "string", "maxLength": 20 },
+        "jobTitle": { "type": "string", "maxLength": 80 },
+        "additionalJobTitles": { "type": "array", "description": "Funções/cargos adicionais do entregador (máx. 6)." },
+        "photoUrl": { "type": "string", "maxLength": 450000 },
+        "rg": { "type": "string", "maxLength": 30 },
+        "cpf": { "type": "string", "maxLength": 20 },
+        "cnh": { "type": "string", "maxLength": 30 },
+        "cnhCategory": { "type": "string", "maxLength": 10 },
+        "cnhValidity": { "type": "string", "maxLength": 20 },
+        "cnhFirstLicense": { "type": "string", "maxLength": 20 },
+        "cnhObservations": { "type": "string", "maxLength": 180 },
+        "signatureName": { "type": "string", "maxLength": 100 },
+        "holderSignatureMode": { "type": "string", "enum": ["caneta_impressa", "desenhada"] },
+        "holderSignatureDataUrl": { "type": "string", "maxLength": 120000 },
+        "credentialIssuedAt": { "type": "string", "maxLength": 20 },
+        "credentialLastPrintedAt": { "type": "string", "maxLength": 32 },
+        "credentialRevoked": { "type": "boolean" },
+        "credentialRevokedAt": { "type": "string", "maxLength": 32 },
+        "hasCnh": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["disponivel", "em_rota", "folga"] },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "status", "active", "updatedAt"]
+    },
+    "DeveloperCredential": {
+      "title": "DeveloperCredential",
+      "description": "Credencial funcional do Desenvolvedor / Arquiteto de Produto.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "jobTitle": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "additionalJobTitles": { "type": "array", "description": "Funções/cargos adicionais do desenvolvedor (máx. 6)." },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "plate": { "type": "string", "maxLength": 20 },
+        "hasCnh": { "type": "boolean" },
+        "photoUrl": { "type": "string", "maxLength": 450000 },
+        "rg": { "type": "string", "maxLength": 30 },
+        "cpf": { "type": "string", "maxLength": 20 },
+        "cnh": { "type": "string", "maxLength": 30 },
+        "cnhCategory": { "type": "string", "maxLength": 10 },
+        "cnhValidity": { "type": "string", "maxLength": 20 },
+        "cnhFirstLicense": { "type": "string", "maxLength": 20 },
+        "cnhObservations": { "type": "string", "maxLength": 180 },
+        "signatureName": { "type": "string", "maxLength": 100 },
+        "holderSignatureMode": { "type": "string", "enum": ["caneta_impressa", "desenhada"] },
+        "holderSignatureDataUrl": { "type": "string", "maxLength": 120000 },
+        "credentialIssuedAt": { "type": "string", "maxLength": 20 },
+        "credentialLastPrintedAt": { "type": "string", "maxLength": 32 },
+        "credentialRevoked": { "type": "boolean" },
+        "credentialRevokedAt": { "type": "string", "maxLength": 32 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "jobTitle", "active", "updatedAt"]
+    },
+    "OfficialCredential": {
+      "title": "OfficialCredential",
+      "description": "Credencial funcional oficial gerenciada pelo GerenciadorCredenciais (Júlio, Allan, Walter Lopes Viana Junior PROPRIETÁRIO ADM e demais portadores).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "jobTitle": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "additionalJobTitles": { "type": "array", "description": "Funções/cargos adicionais do titular na hierarquia tipográfica (máx. 6)." },
+        "tier": { "type": "string", "enum": ["entregador", "funcionario", "admin", "desenvolvedor"] },
+        "isCourier": { "type": "boolean" },
+        "hasCnh": { "type": "boolean" },
+        "email": { "type": "string", "maxLength": 160 },
+        "additionalEmails": { "type": "array", "description": "E-mails adicionais do titular da credencial (máx. 6)." },
+        "phone": { "type": "string", "maxLength": 40 },
+        "additionalPhones": { "type": "array", "description": "Celulares adicionais do titular da credencial (máx. 6)." },
+        "plate": { "type": "string", "maxLength": 20 },
+        "photoUrl": { "type": "string", "maxLength": 450000 },
+        "rg": { "type": "string", "maxLength": 30 },
+        "cpf": { "type": "string", "maxLength": 20 },
+        "cnh": { "type": "string", "maxLength": 30 },
+        "cnhCategory": { "type": "string", "maxLength": 10 },
+        "cnhValidity": { "type": "string", "maxLength": 20 },
+        "cnhFirstLicense": { "type": "string", "maxLength": 20 },
+        "cnhObservations": { "type": "string", "maxLength": 180 },
+        "signatureName": { "type": "string", "maxLength": 100 },
+        "holderSignatureMode": { "type": "string", "enum": ["caneta_impressa", "desenhada"] },
+        "holderSignatureDataUrl": { "type": "string", "maxLength": 120000 },
+        "credentialIssuedAt": { "type": "string", "maxLength": 20 },
+        "credentialLastPrintedAt": { "type": "string", "maxLength": 32 },
+        "credentialRevoked": { "type": "boolean" },
+        "credentialRevokedAt": { "type": "string", "maxLength": 32 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "jobTitle", "tier", "isCourier", "active", "updatedAt"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Comanda digital centralizada de pedido online, WhatsApp ou balcão.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 40 },
+        "source": { "type": "string", "enum": ["online", "whatsapp", "balcao"] },
+        "serviceType": { "type": "string", "enum": ["entregar", "retirar"] },
+        "zoneId": { "type": "string", "maxLength": 128 },
+        "locationId": { "type": "string", "maxLength": 128 },
+        "neighborhood": { "type": "string", "maxLength": 120 },
+        "street": { "type": "string", "maxLength": 200 },
+        "number": { "type": "string", "maxLength": 40 },
+        "complement": { "type": "string", "maxLength": 120 },
+        "deliveryNotes": { "type": "string", "maxLength": 300 },
+        "dishes": { "type": "array" },
+        "portions": { "type": "array" },
+        "beverages": { "type": "array" },
+        "portionsNotes": { "type": "string", "maxLength": 300 },
+        "cutlery": { "type": "string", "enum": ["sim", "nao"] },
+        "paymentMethod": { "type": "string", "enum": ["pix", "dinheiro", "cartao"] },
+        "pixPaid": { "type": "boolean" },
+        "paymentConfirmed": { "type": "boolean" },
+        "pixVerificationStatus": { "type": "string", "enum": ["aguardando_confirmacao", "confirmado_gateway", "confirmado_comprovante", "confirmado_manual", "divergente"] },
+        "pixGatewayProvider": { "type": "string", "maxLength": 40 },
+        "pixGatewayPaymentId": { "type": "string", "maxLength": 128 },
+        "pixEndToEndId": { "type": "string", "maxLength": 128 },
+        "pixVerifiedAmount": { "type": "number" },
+        "pixVerifiedAtMs": { "type": "number" },
+        "pixVerificationMessage": { "type": "string", "maxLength": 300 },
+        "pixPayerName": { "type": "string", "maxLength": 120 },
+        "needsChange": { "type": "boolean" },
+        "changeFor": { "type": "string", "maxLength": 40 },
+        "changeAmount": { "type": "number" },
+        "cardSubType": { "type": "string", "maxLength": 30 },
+        "itemsTotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "deliveryFeeRule": { "type": "string", "enum": ["taxa_individual", "taxa_padrao_bairro", "cadastro_inicial", "nao_cadastrado", "retirada", "isencao_cliente", "taxa_personalizada", "entrega_compartilhada"] },
+        "deliveryFeeSnapshotLabel": { "type": "string", "maxLength": 240 },
+        "deliveryFeeLocked": { "type": "boolean" },
+        "sharedDeliveryBatchId": { "type": "string", "maxLength": 64, "description": "Código do lote de entrega compartilhada (Modo A ou Empresa Parceira)." },
+        "sharedDeliveryCompanyName": { "type": "string", "maxLength": 120, "description": "Nome da empresa ou destino do lote compartilhado." },
+        "sharedDeliverySector": { "type": "string", "maxLength": 100, "description": "Setor, sala ou ramal do participante na entrega compartilhada." },
+        "sharedDeliveryRole": { "type": "string", "enum": ["organizador", "participante"] },
+        "couponCode": { "type": "string", "maxLength": 24 },
+        "discountAmount": { "type": "number" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["recebido", "em_preparo", "pronto", "saiu_entrega", "entregue", "cancelado"] },
+        "whatsappSent": { "type": "boolean" },
+        "whatsappSentAtMs": { "type": "number" },
+        "confirmedByTeam": { "type": "boolean" },
+        "stockDeducted": { "type": "boolean" },
+        "stockRestored": { "type": "boolean" },
+        "courierId": { "type": "string", "maxLength": 128 },
+        "courierName": { "type": "string", "maxLength": 100 },
+        "outForDeliveryAtMs": { "type": "number" },
+        "deliveredAtMs": { "type": "number" },
+        "deliveryDurationMinutes": { "type": "number" },
+        "latestTeamNotice": { "type": "string", "maxLength": 200 },
+        "latestTeamNoticeAtMs": { "type": "number" },
+        "birthdayBenefitApplied": { "type": "boolean" },
+        "birthdayGiftPortionName": { "type": "string", "maxLength": 120 },
+        "birthdayGiftBeverageName": { "type": "string", "maxLength": 120 },
+        "customerPreferencesNote": { "type": "string", "maxLength": 600 },
+        "schedule": { "type": "object", "description": "Metadados de agendamento de domingo para produção na segunda-feira." },
+        "isTestOrder": { "type": "boolean", "description": "Marca pedido de treinamento interno (não baixa estoque e não entra no faturamento)." },
+        "dateKey": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderNumber", "customerName", "source", "serviceType", "cutlery", "paymentMethod", "itemsTotal", "deliveryFee", "total", "status", "dateKey", "createdAt", "updatedAt"]
+    },
+    "FinancialEntry": {
+      "title": "FinancialEntry",
+      "description": "Movimentação financeira (entrada ou saída operacional).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["entrada", "saida"] },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["pix", "dinheiro", "cartao", "outro"] },
+        "orderNumber": { "type": "string", "maxLength": 24 },
+        "dateKey": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "paymentStatus": { "type": "string", "enum": ["pago", "pendente", "agendado"] },
+        "dueDate": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "paidDateKey": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "payeeName": { "type": "string", "maxLength": 120 },
+        "recurrence": { "type": "string", "enum": ["unico", "semanal", "quinzenal", "mensal"] },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "type", "category", "description", "amount", "paymentMethod", "dateKey", "createdByUid", "createdAt"]
+    },
+    "DeliveryFeeAuditLog": {
+      "title": "DeliveryFeeAuditLog",
+      "description": "Registro imutável de auditoria informando quem alterou cada taxa de entrega e quando.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["bairro", "local", "lote"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "targetName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "neighborhood": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "action": { "type": "string", "enum": ["criacao_bairro", "edicao_bairro", "taxa_padrao_bairro", "criacao_local", "edicao_local", "taxa_individual", "retorno_padrao", "lote_padrao", "importacao_planilha"] },
+        "previousFee": { "type": "number" },
+        "newFee": { "type": "number" },
+        "previousRule": { "type": "string", "enum": ["padrao", "individual", "nenhuma"] },
+        "newRule": { "type": "string", "enum": ["padrao", "individual"] },
+        "affectedLocationsCount": { "type": "number" },
+        "note": { "type": "string", "maxLength": 300 },
+        "changedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "changedByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "changedByEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "changedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "targetType", "targetId", "targetName", "neighborhood", "action", "newFee", "changedByUid", "changedByName", "changedByEmail", "changedAt"]
+    },
+    "PratoDiaSchedule": {
+      "title": "PratoDiaSchedule",
+      "description": "Programação semanal, quinzenal ou mensal dos Pratos do Dia (somente Administrador).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 300 },
+        "price": { "type": "number" },
+        "image": { "type": "string", "maxLength": 450000 },
+        "frequency": { "type": "string", "enum": ["semanal", "quinzenal", "mensal"] },
+        "startDate": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "endDate": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "daysOfWeek": { "type": "array" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "libraryDishId": { "type": "string", "maxLength": 128, "description": "Referência opcional ao prato único salvo na Biblioteca Anual de Pratos do Dia." },
+        "promoBadge": { "type": "string", "maxLength": 24, "description": "Selo curto opcional de destaque exibido no Prato do Dia sem alterar a foto original." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "price", "frequency", "startDate", "endDate", "active", "updatedAt"]
+    },
+    "PratoDiaLibraryItem": {
+      "title": "PratoDiaLibraryItem",
+      "description": "Acervo único e deduplicado de Pratos do Dia ao longo do ano (1 foto oficial por prato, reutilizável sem duplicação).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 300 },
+        "price": { "type": "number" },
+        "image": { "type": "string", "maxLength": 450000 },
+        "preferredWeekday": { "type": "number", "description": "Dia habitual da semana (0=Dom..6=Sáb) ou nulo se livre." },
+        "timesUsed": { "type": "number", "description": "Quantas vezes o prato foi publicado ou programado no cardápio." },
+        "lastUsedDateKey": { "type": "string", "maxLength": 10 },
+        "publishedDates": { "type": "array", "description": "Histórico de datas YYYY-MM-DD em que o prato foi publicado (máx. 60 datas, sem duplicar fotos)." },
+        "promoBadge": { "type": "string", "maxLength": 24, "description": "Selo curto opcional de destaque reutilizável ao publicar este prato." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "price", "image", "timesUsed", "updatedAt"]
+    },
+    "SiteCmsConfig": {
+      "title": "SiteCmsConfig",
+      "description": "Personalização completa de seções, títulos, opções de montagem e campos pelo Administrador.",
+      "type": "object",
+      "properties": {
+        "sections": { "type": "object", "description": "Textos, letreiros, agendamento promocional e foto de capa ativa da tela inicial (presentationCoverId)." },
+        "riceOptions": { "type": "array" },
+        "garnishOptions": { "type": "array" },
+        "accompanimentOptions": { "type": "array" },
+        "customFields": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["sections", "riceOptions", "garnishOptions", "accompanimentOptions", "updatedAt"]
+    },
+    "CustomerProfile": {
+      "title": "CustomerProfile",
+      "description": "Perfil privado do cliente autenticado com favoritos, restrições, preferências e benefício de aniversariante.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "birthDay": { "type": "number" },
+        "birthMonth": { "type": "number" },
+        "restrictions": { "type": "string", "maxLength": 400 },
+        "preferences": { "type": "string", "maxLength": 400 },
+        "otherNotes": { "type": "string", "maxLength": 400 },
+        "favoriteItemIds": { "type": "array" },
+        "includeInOrders": { "type": "boolean" },
+        "birthdayGiftClaimedYear": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "birthDay", "birthMonth", "includeInOrders", "birthdayGiftClaimedYear", "createdAt", "updatedAt"]
+    },
+    "DeveloperVault": {
+      "title": "DeveloperVault",
+      "description": "Cofre sigiloso de notas técnicas, runbooks, checklists e changelog exclusivo dos desenvolvedores autorizados J9 Soluções.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["nota_tecnica", "changelog", "seguranca", "runbook"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "versionTag": { "type": "string", "maxLength": 40 },
+        "pinned": { "type": "boolean" },
+        "updatedByUid": { "type": "string", "maxLength": 128 },
+        "updatedByEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "category", "content", "pinned", "updatedByEmail", "createdAt", "updatedAt"]
+    },
+    "DeveloperRuntimeConfig": {
+      "title": "DeveloperRuntimeConfig",
+      "description": "Flags operacionais de manutenção e recursos controlados exclusivamente pelo desenvolvedor J9 Soluções.",
+      "type": "object",
+      "properties": {
+        "maintenanceMode": { "type": "boolean" },
+        "maintenanceTitle": { "type": "string", "maxLength": 120 },
+        "maintenanceMessage": { "type": "string", "maxLength": 300 },
+        "subscriptionSuspended": { "type": "boolean" },
+        "subscriptionNotice": { "type": "string", "maxLength": 300 },
+        "enableVoiceAssistant": { "type": "boolean" },
+        "enablePixReceiptValidation": { "type": "boolean" },
+        "enableBirthdayBenefit": { "type": "boolean" },
+        "enableConfetti": { "type": "boolean" },
+        "enableOrderSoundFx": { "type": "boolean" },
+        "blockScreenCapture": { "type": "boolean" },
+        "appVersion": { "type": "string", "maxLength": 40 },
+        "updatedByEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["maintenanceMode", "enableVoiceAssistant", "enablePixReceiptValidation", "enableBirthdayBenefit", "enableConfetti", "enableOrderSoundFx", "appVersion", "updatedByEmail", "updatedAt"]
+    },
+    "SupplyItem": {
+      "title": "SupplyItem",
+      "description": "Insumo operacional da cozinha e expedição organizado por grupo, subgrupo e ordem alfabética.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["armazem", "horta", "proteinas", "descartaveis", "limpeza", "outros", "ingredientes"] },
+        "subGroup": { "type": "string", "maxLength": 80 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "currentStock": { "type": "number" },
+        "minStock": { "type": "number" },
+        "supplier": { "type": "string", "maxLength": 100 },
+        "lastPrice": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 300 },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category", "unit", "currentStock", "minStock", "active", "updatedAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Chaves operacionais globais da vitrine (agendamento dominical, letreiros e selo comunitário de sugestão vencedora sem PII).",
+      "type": "object",
+      "properties": {
+        "sundaySchedulingEnabled": { "type": "boolean" },
+        "marqueeBarsEnabled": { "type": "boolean" },
+        "communityWinner": {
+          "type": "object",
+          "description": "Destaque público da sugestão de prato vencedora do mês (apenas primeiro nome, bairro opcional, nome do prato e ciclo — zero PII)."
+        },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["updatedAt"]
+    },
+    "DishSuggestion": {
+      "title": "DishSuggestion",
+      "description": "Sugestão mensal de prato enviada por cliente autenticado em Favoritos (1 por cliente por mês, com premiação controlada pelo administrador).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cycleKey": { "type": "string", "minLength": 7, "maxLength": 7, "pattern": "^20[2-9][0-9]-(0[1-9]|1[0-2])$" },
+        "customerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "customerPhone": { "type": "string", "maxLength": 40 },
+        "neighborhood": { "type": "string", "maxLength": 100 },
+        "dishName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "reason": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "status": { "type": "string", "enum": ["pendente", "destaque", "vencedora", "premio_entregue", "arquivada"] },
+        "adminNote": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "cycleKey", "customerUid", "customerName", "customerEmail", "dishName", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "DishCostSheet": {
+      "title": "DishCostSheet",
+      "description": "Ficha técnica de custo e margem líquida por prato salva pelo administrador para sincronização entre dispositivos e projeção no cronograma do Prato do Dia.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dishId": { "type": "string", "maxLength": 128 },
+        "dishName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "normalizedName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "salePrice": { "type": "number" },
+        "dailyVolume": { "type": "number" },
+        "workDaysPerMonth": { "type": "number" },
+        "monthlyFixedCost": { "type": "number" },
+        "variableUnitCost": { "type": "number" },
+        "fixedPerUnit": { "type": "number" },
+        "totalUnitCost": { "type": "number" },
+        "netUnitProfit": { "type": "number" },
+        "netMarginPct": { "type": "number" },
+        "cmvPct": { "type": "number" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "maxLength": 80 },
+              "label": { "type": "string", "maxLength": 120 },
+              "unitCost": { "type": "number" }
+            },
+            "required": ["id", "label", "unitCost"]
+          }
+        },
+        "updatedAtMs": { "type": "number" },
+        "updatedByUid": { "type": "string", "maxLength": 128 },
+        "updatedByEmail": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "dishName", "normalizedName", "salePrice", "dailyVolume",
+        "workDaysPerMonth", "monthlyFixedCost", "variableUnitCost",
+        "fixedPerUnit", "totalUnitCost", "netUnitProfit", "netMarginPct",
+        "cmvPct", "items", "updatedAtMs", "updatedAt"
+      ]
+    },
+    "DailyFunnelMetric": {
+      "title": "DailyFunnelMetric",
+      "description": "Contadores diários agregados do funil da vitrine (1 documento por dia YYYY-MM-DD, atualizado por incrementos atômicos em lote).",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^20[2-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" },
+        "menuViews": { "type": "number" },
+        "dishAdds": { "type": "number" },
+        "portionAdds": { "type": "number" },
+        "beverageAdds": { "type": "number" },
+        "checkoutStarts": { "type": "number" },
+        "orderCompletions": { "type": "number" },
+        "shareClicks": { "type": "number" },
+        "favoritesOpens": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "updatedAt"]
+    },
+    "DeliveryFeeOverride": {
+      "title": "DeliveryFeeOverride",
+      "description": "Cadastro restrito à equipe de clientes com isenção de taxa (morador próximo/frequente), taxa fixa personalizada ou desconto.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 8, "maxLength": 40 },
+        "phoneDigits": { "type": "string", "minLength": 10, "maxLength": 15 },
+        "tokenHash": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "mode": { "type": "string", "enum": ["isento", "taxa_fixa", "desconto_taxa", "desconto_pedido"] },
+        "value": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 180 },
+        "active": { "type": "boolean" },
+        "updatedByUid": { "type": "string", "maxLength": 128 },
+        "updatedByName": { "type": "string", "maxLength": 120 },
+        "updatedByEmail": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "customerName", "customerPhone", "phoneDigits", "tokenHash", "mode", "value", "active", "updatedAt"]
+    },
+    "DeliveryBenefitToken": {
+      "title": "DeliveryBenefitToken",
+      "description": "Token público sem dados pessoais (chaveado por hash SHA-256 do telefone) para aplicar automaticamente isenção/desconto de taxa no checkout.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "mode": { "type": "string", "enum": ["isento", "taxa_fixa", "desconto_taxa", "desconto_pedido"] },
+        "value": { "type": "number" },
+        "label": { "type": "string", "maxLength": 120 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "mode", "value", "active", "updatedAt"]
+    },
+    "SharedDeliveryBatch": {
+      "title": "SharedDeliveryBatch",
+      "description": "Sala/lote zero-PII de entrega compartilhada (por link de colegas ou empresa parceira) com endereço travado, janela de corte e capacidade da bag.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mode": { "type": "string", "enum": ["on_demand", "partner_company"] },
+        "partnerCompanyId": { "type": "string", "maxLength": 64 },
+        "companyLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "zoneId": { "type": "string", "maxLength": 128 },
+        "locationId": { "type": "string", "maxLength": 128 },
+        "neighborhood": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "street": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "number": { "type": "string", "maxLength": 40 },
+        "reference": { "type": "string", "maxLength": 180 },
+        "organizerFirstName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "organizerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "feeMode": { "type": "string", "enum": ["taxa_colaborativa_fixa", "organizador_paga_colegas_gratis", "gratis_por_meta"] },
+        "baseZoneFee": { "type": "number" },
+        "collaborativeFee": { "type": "number" },
+        "freeGoalMinParticipants": { "type": "number" },
+        "maxDishes": { "type": "number" },
+        "participantsCount": { "type": "number" },
+        "dishesCount": { "type": "number" },
+        "closesAtMs": { "type": "number" },
+        "cutoffLabel": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["aberto", "fechado", "em_rota", "concluido", "cancelado"] },
+        "dateKey": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "mode", "companyLabel", "neighborhood", "street",
+        "organizerFirstName", "organizerUid", "feeMode", "baseZoneFee",
+        "collaborativeFee", "freeGoalMinParticipants", "maxDishes",
+        "participantsCount", "dishesCount", "closesAtMs", "status",
+        "dateKey", "createdAt", "updatedAt"
+      ]
+    },
+    "TeamNotice": {
+      "title": "TeamNotice",
+      "description": "Recado interno da equipe (conferência e avisos rápidos sincronizados entre funcionários autenticados).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["conferencia", "operacao", "caixa", "entrega", "aviso"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorRole": { "type": "string", "enum": ["admin", "funcionario"] },
+        "pinned": { "type": "boolean" },
+        "ackedByUids": { "type": "array", "items": { "type": "string" }, "maxItems": 40 },
+        "ackedByNames": { "type": "array", "items": { "type": "string" }, "maxItems": 40 },
+        "targetMode": { "type": "string", "enum": ["all", "direct"] },
+        "targetUids": { "type": "array", "items": { "type": "string" }, "maxItems": 20 },
+        "targetNames": { "type": "array", "items": { "type": "string" }, "maxItems": 20 },
+        "dateKey": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "category", "text", "authorUid", "authorName", "authorRole",
+        "pinned", "ackedByUids", "ackedByNames", "dateKey", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/store_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Configurações gerais e dados cadastrais da loja."
+    },
+    "/menu_items/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Itens dinâmicos do cardápio digital."
+    },
+    "/delivery_zones/{zoneId}": {
+      "schema": { "$ref": "#/entities/DeliveryZone" },
+      "description": "Bairros, ruas e taxas de entrega cadastradas."
+    },
+    "/delivery_locations/{locationId}": {
+      "schema": { "$ref": "#/entities/DeliveryLocation" },
+      "description": "Logradouros, ruas, becos, travessas, praças e comunidades vinculadas a cada bairro."
+    },
+    "/delivery_fee_logs/{logId}": {
+      "schema": { "$ref": "#/entities/DeliveryFeeAuditLog" },
+      "description": "Histórico imutável de alterações de taxas de entrega por administrador e data/hora."
+    },
+    "/staff/{uid}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Usuários autenticados da equipe e suas permissões."
+    },
+    "/staff_invites/{email}": {
+      "schema": { "$ref": "#/entities/StaffInvite" },
+      "description": "Pré-cadastro de membros da equipe por e-mail."
+    },
+    "/couriers/{courierId}": {
+      "schema": { "$ref": "#/entities/Courier" },
+      "description": "Entregadores motociclistas da loja."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Pedidos centralizados e comandas digitais."
+    },
+    "/financial_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/FinancialEntry" },
+      "description": "Lançamentos financeiros e fluxo de caixa."
+    },
+    "/prato_dia_schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/PratoDiaSchedule" },
+      "description": "Agenda semanal, quinzenal e mensal dos Pratos do Dia."
+    },
+    "/prato_dia_library/{dishId}": {
+      "schema": { "$ref": "#/entities/PratoDiaLibraryItem" },
+      "description": "Biblioteca anual deduplicada de Pratos do Dia (acesso restrito à equipe/admin; cada prato guarda uma única foto oficial reutilizável)."
+    },
+    "/site_cms/{docId}": {
+      "schema": { "$ref": "#/entities/SiteCmsConfig" },
+      "description": "Conteúdo editável de seções, títulos, opções e campos da vitrine."
+    },
+    "/customer_profiles/{uid}": {
+      "schema": { "$ref": "#/entities/CustomerProfile" },
+      "description": "Perfis privados de clientes com favoritos, restrições alimentares, preferências e aniversário."
+    },
+    "/developer_vault/{docId}": {
+      "schema": { "$ref": "#/entities/DeveloperVault" },
+      "description": "Cofre sigiloso exclusivo da equipe J9 Soluções (notas técnicas, changelog, segurança e runbooks)."
+    },
+    "/developer_runtime/{docId}": {
+      "schema": { "$ref": "#/entities/DeveloperRuntimeConfig" },
+      "description": "Flags operacionais e modo de manutenção gerenciados pelos desenvolvedores J9 Soluções."
+    },
+    "/supply_items/{supplyId}": {
+      "schema": { "$ref": "#/entities/SupplyItem" },
+      "description": "Lista de insumos operacionais (descartáveis, ingredientes e estoque interno da cozinha)."
+    },
+    "/app_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Chaves globais de operação da vitrine (agendamento de domingo e letreiros)."
+    },
+    "/dish_suggestions/{suggestionId}": {
+      "schema": { "$ref": "#/entities/DishSuggestion" },
+      "description": "Sugestões mensais de pratos enviadas por clientes autenticados (ID determinístico uid_YYYY-MM)."
+    },
+    "/developer_credentials/{credId}": {
+      "schema": { "$ref": "#/entities/DeveloperCredential" },
+      "description": "Credenciais funcionais oficiais dos Desenvolvedores / Arquitetos de Produto."
+    },
+    "/official_credentials/{credId}": {
+      "schema": { "$ref": "#/entities/OfficialCredential" },
+      "description": "Credenciais oficiais gerenciadas no GerenciadorCredenciais (Júlio, Allan e Walter Lopes Viana Junior PROPRIETÁRIO ADM)."
+    },
+    "/dish_cost_sheets/{sheetId}": {
+      "schema": { "$ref": "#/entities/DishCostSheet" },
+      "description": "Fichas técnicas de custo e margem por prato sincronizadas na nuvem (acesso exclusivo de administradores)."
+    },
+    "/daily_metrics/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyFunnelMetric" },
+      "description": "Contadores diários agregados do funil de pedidos da vitrine (incrementos atômicos limitados, leitura restrita à equipe)."
+    },
+    "/delivery_fee_overrides/{overrideId}": {
+      "schema": { "$ref": "#/entities/DeliveryFeeOverride" },
+      "description": "Clientes fidelizados/próximos com isenção de taxa, taxa fixa personalizada ou desconto gerenciados pelo administrador."
+    },
+    "/delivery_benefit_tokens/{tokenHash}": {
+      "schema": { "$ref": "#/entities/DeliveryBenefitToken" },
+      "description": "Lookup público zero-PII por hash SHA-256 do telefone para aplicar isenção ou desconto de taxa no checkout sem expor dados pessoais."
+    },
+    "/shared_delivery_batches/{batchCode}": {
+      "schema": { "$ref": "#/entities/SharedDeliveryBatch" },
+      "description": "Lotes zero-PII de entrega compartilhada (empresas parceiras e salas sob demanda) com endereço travado, cronômetro e capacidade."
+    },
+    "/team_notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/TeamNotice" },
+      "description": "Recados internos e conferência da equipe compartilhados em tempo real (acesso exclusivo à equipe autenticada)."
+    }
+  }
+}

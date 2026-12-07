@@ -1,0 +1,958 @@
+@import "tailwindcss";
+
+:root {
+  /* Official Ultra-Premium Brand Palette */
+  --fs-gold-500: #F0B41E; /* Mostarda Dourado */
+  --fs-gold-400: #F4C344;
+  --fs-gold-soft: #FBF0CE;
+  --fs-gold-border: rgba(240, 180, 30, 0.45);
+
+  --fs-brown-900: #2D1C15; /* Café Escuro */
+  --fs-brown-800: #3B261D;
+  --fs-brown-700: #4F362B;
+  --fs-brown-600: #6B4D3E;
+
+  --fs-olive-700: #465032; /* Verde Oliva Escuro / Musgo */
+  --fs-olive-600: #55613E;
+  --fs-olive-soft: #EAEFE2;
+
+  --fs-cream-ivory: #FDF7ED; /* Creme Quase Branco */
+  --fs-cream-warm: #F5EDE3;  /* Creme Claro / Branco Quente */
+  --fs-cream-beige: #F8F1E7; /* Bege Creme */
+  --fs-white: #FFFFFF;
+}
+
+@layer utilities {
+  .font-brand-logo {
+    font-family: 'Merriweather', 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+  }
+  .font-brand-header-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
+  }
+  .font-brand-impact {
+    font-family: 'Anton', 'Impact', sans-serif;
+  }
+  .font-brand-condensed {
+    font-family: 'Oswald', sans-serif;
+  }
+  .font-brand-script {
+    font-family: 'Caveat', cursive;
+  }
+  .font-brand-sans {
+    font-family: 'Montserrat', sans-serif;
+  }
+  .font-calm-ui {
+    font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+    letter-spacing: -0.005em;
+  }
+  .font-price,
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Scoped Official Credential Typography (CNH Digital Reference) */
+  .font-credential-doc {
+    font-family: 'Fira Sans', Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "zero" 0;
+  }
+  .font-credential-condensed {
+    font-family: 'Fira Sans Condensed', 'Fira Sans', Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "zero" 0;
+  }
+  .font-credential-code {
+    font-family: 'Fira Sans', Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "zero" 0;
+    letter-spacing: 0.055em;
+  }
+}
+
+/* Clean, Appetizing Warm Cotton-Paper / Ivory-Linen Surface (Presentation) */
+.bg-gingham-premium,
+.bg-gingham-yellow {
+  background-color: #FBF7F0;
+  background-image:
+    radial-gradient(
+      ellipse at 50% 34%,
+      rgba(255, 253, 248, 0.92) 0%,
+      rgba(251, 247, 240, 0.45) 55%,
+      rgba(236, 226, 210, 0.42) 100%
+    ),
+    linear-gradient(180deg, #FBF7F0 0%, #F7F0E4 100%);
+}
+
+/* Vitrine Interior Canvas (Clean Warm Paper for Maximum Food Contrast) */
+.bg-gingham-store-inner {
+  background-color: #FBF7F0;
+  background-image: linear-gradient(180deg, #FBF7F0 0%, #F8F2E7 100%);
+}
+
+/* Operational Canvas (80% Scandinavian functional / 20% Contained warmth) */
+.bg-operational-canvas {
+  background-color: #F8F3EB;
+}
+
+.operational-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(45, 28, 21, 0.10);
+}
+
+.operational-hairline {
+  border-color: rgba(45, 28, 21, 0.10);
+}
+
+/* Desktop/Tablet Outer Warm Linen Backdrop */
+.bg-gingham-outer,
+.bg-gingham-premium-outer {
+  background-color: #EFE8DC;
+  background-image: radial-gradient(
+    ellipse at 50% 20%,
+    rgba(251, 247, 240, 0.55) 0%,
+    rgba(232, 222, 206, 0.72) 100%
+  );
+}
+
+/* Refined Espresso Dark Brown Satin (#2D1C15) */
+.bg-premium-brown {
+  background: linear-gradient(180deg, #3A251C 0%, #2D1C15 100%);
+  box-shadow:
+    0 6px 18px rgba(45, 28, 21, 0.14),
+    inset 0 1px 0 rgba(253, 247, 237, 0.1);
+}
+
+.bg-premium-brown-flat {
+  background: linear-gradient(135deg, #3A251C 0%, #2D1C15 100%);
+}
+
+/* Organic Olive / Moss Green Satin (#465032) */
+.bg-premium-olive {
+  background: linear-gradient(180deg, #525E3B 0%, #465032 100%);
+  box-shadow:
+    0 6px 16px rgba(70, 80, 50, 0.18),
+    inset 0 1px 0 rgba(253, 247, 237, 0.16);
+}
+
+/* Warm Mustard Gold Satin (#F0B41E) */
+.bg-premium-gold {
+  background: linear-gradient(180deg, #F4C038 0%, #F0B41E 100%);
+  box-shadow:
+    0 6px 16px rgba(240, 180, 30, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+/* Harmonized Storefront Hero Band (Botanical Olive #3E482A — matches primary CTA) */
+.menu-band-almoco {
+  background-color: #3E482A;
+  background-image: linear-gradient(180deg, #434E2E 0%, #374025 100%);
+  box-shadow: inset 0 1px 0 rgba(250, 246, 234, 0.14);
+  color: #FAF6EA;
+}
+
+.menu-band-porcoes {
+  background-color: #2D1C15;
+  background-image: linear-gradient(180deg, #352119 0%, #261711 100%);
+  box-shadow: inset 0 1px 0 rgba(253, 247, 237, 0.14);
+  color: #FAF6EA;
+}
+
+.menu-band-bebidas {
+  background-color: #465032;
+  background-image: linear-gradient(180deg, #4B5734 0%, #3E482A 100%);
+  box-shadow: inset 0 1px 0 rgba(253, 247, 237, 0.14);
+  color: #FAF6EA;
+}
+
+.menu-band-bebidas {
+  background-color: #465032;
+  background-image: linear-gradient(180deg, #4B5734 0%, #3E482A 100%);
+  box-shadow: inset 0 1px 0 rgba(253, 247, 237, 0.14);
+  color: #FAF6EA;
+}
+
+/* Soft Modal / Spotlight Container Frame */
+.bg-premium-frame {
+  background: #F5EDE3;
+  box-shadow:
+    0 16px 40px rgba(45, 28, 21, 0.14),
+    0 2px 8px rgba(45, 28, 21, 0.06);
+}
+
+/* Light, subtle borderless/hairline tonal card elevation */
+.premium-card-surface {
+  background-color: #FDF7ED;
+  box-shadow:
+    0 8px 24px -4px rgba(45, 28, 21, 0.07),
+    0 2px 6px rgba(45, 28, 21, 0.04);
+}
+
+/* Soft radial warm cream halo behind the circular seal logo over the tablecloth */
+.seal-cream-halo {
+  background: radial-gradient(
+    circle,
+    rgba(253, 247, 237, 0.88) 0%,
+    rgba(253, 247, 237, 0.52) 48%,
+    rgba(253, 247, 237, 0) 74%
+  );
+}
+
+/* Subtle typography depth on dark surfaces */
+.text-premium-shadow {
+  text-shadow: 0 1px 2px rgba(45, 28, 21, 0.35);
+}
+
+/* Hide scrollbar for clean applet view */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth screen transition */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Gentle vertical editorial dissolve from presentation tablecloth to menu cream */
+@keyframes menuEditorialReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-menu-reveal {
+  animation: menuEditorialReveal 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth infinite scrolling marquee for presentation banners */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-top {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 26s linear infinite;
+}
+
+.animate-marquee-bottom {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 30s linear infinite;
+}
+
+@keyframes nextStepBlink {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(240, 180, 30, 0), 0 4px 14px rgba(45, 28, 21, 0.12);
+  }
+  40%, 60% {
+    transform: scale(1.012);
+    box-shadow:
+      0 0 0 4px rgba(240, 180, 30, 0.52),
+      0 0 20px 2px rgba(240, 180, 30, 0.34);
+  }
+}
+
+.animate-next-step-blink {
+  animation: nextStepBlink 1.55s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+@keyframes guidedOptionPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(240, 180, 30, 0);
+  }
+  42%, 58% {
+    box-shadow:
+      0 0 0 3px rgba(240, 180, 30, 0.62),
+      0 0 16px 0 rgba(240, 180, 30, 0.28);
+  }
+}
+
+.animate-guided-option-pulse {
+  animation: guidedOptionPulse 1.55s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+@keyframes guidedFocusRing {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(240, 180, 30, 0);
+  }
+  25%, 70% {
+    box-shadow:
+      0 0 0 4px rgba(240, 180, 30, 0.68),
+      0 0 20px 0 rgba(240, 180, 30, 0.32);
+  }
+}
+
+.animate-guided-focus-ring {
+  animation: guidedFocusRing 1.75s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-slide-up,
+  .animate-menu-reveal,
+  .animate-marquee-top,
+  .animate-marquee-bottom,
+  .animate-next-step-blink,
+  .animate-guided-option-pulse,
+  .animate-guided-focus-ring {
+    animation: none;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .comanda-print-root,
+  .comanda-print-root * {
+    visibility: visible !important;
+  }
+  .comanda-print-root {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 80mm !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 auto !important;
+    padding: 4mm !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .comanda-print-page-break {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  /* Impressão exclusiva do GerenciadorCredenciais e Credencial Oficial */
+  .gerenciador-credenciais-controles,
+  .gerenciador-credenciais-controles * {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  .gerenciador-credenciais-print-target,
+  .gerenciador-credenciais-print-target * {
+    visibility: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .gerenciador-credenciais-print-target {
+    position: fixed !important;
+    top: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 85.6mm !important;
+    height: 53.98mm !important;
+    max-width: 85.6mm !important;
+    margin: 8mm auto 0 auto !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .gerenciador-credenciais-print-target[data-iso-orientation='vertical'] {
+    width: 53.98mm !important;
+    height: 85.6mm !important;
+    max-width: 53.98mm !important;
+  }
+
+  /* Impressão em Lote A4 (grade 2x2 com linhas de corte) */
+  .batch-credentials-controls,
+  .batch-credentials-controls * {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  .batch-credentials-print-root,
+  .batch-credentials-print-root * {
+    visibility: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .batch-credentials-print-root {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  .batch-a4-sheet {
+    width: 210mm !important;
+    max-width: 210mm !important;
+    margin: 0 !important;
+    padding: 8mm !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .batch-a4-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 6mm !important;
+  }
+
+  /* Impressão / PDF Direto do Panfleto Editorial A2 (420mm x 594mm) */
+  .a2-flyer-print-root,
+  .a2-flyer-print-root * {
+    visibility: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .a2-flyer-print-root {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    z-index: 9999 !important;
+  }
+  .batch-a4-card {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .batch-a4-page-break {
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+}
+
+/* Economy Mode (Eco & Ultra): reduce GPU animations and complex patterns */
+html[data-economy='eco'] .animate-fade-slide-up,
+html[data-economy='eco'] .animate-marquee-top,
+html[data-economy='eco'] .animate-marquee-bottom,
+html[data-economy='eco'] .animate-next-step-blink,
+html[data-economy='ultra'] .animate-fade-slide-up,
+html[data-economy='ultra'] .animate-marquee-top,
+html[data-economy='ultra'] .animate-marquee-bottom,
+html[data-economy='ultra'] .animate-next-step-blink {
+  animation: none !important;
+}
+
+html[data-economy='eco'] .bg-gingham-premium,
+html[data-economy='eco'] .bg-gingham-yellow,
+html[data-economy='eco'] .bg-gingham-store-inner,
+html[data-economy='ultra'] .bg-gingham-premium,
+html[data-economy='ultra'] .bg-gingham-yellow,
+html[data-economy='ultra'] .bg-gingham-store-inner {
+  background-image: none !important;
+  background-color: #FDF7ED !important;
+}
+
+html[data-economy='ultra'] .bg-gingham-outer,
+html[data-economy='ultra'] .bg-gingham-premium-outer {
+  background-image: none !important;
+  background-color: #F5EDE3 !important;
+}
+
+/* Ultra Economy Mode: hide food/product photos inside main storefront while preserving brand seal */
+html[data-economy='ultra'] main img:not([src*='seal_logo']):not([data-brand-logo='true']) {
+  display: none !important;
+}
+
+/* Harmonized Architectural Button Geometry: balanced softness without harsh 3px collisions inside rounded cards */
+button {
+  border-radius: 8px;
+}
+
+button[data-keep-round='true'] {
+  border-radius: 9999px;
+}
+
+/* Quiet Luxury Primary CTA Inner Hairline on Hover/Focus */
+.btn-quiet-primary {
+  background-color: #3E482A;
+  color: #FAF6EA;
+  min-height: 46px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: background-color 200ms ease, box-shadow 200ms ease, color 200ms ease, transform 150ms ease;
+}
+
+.btn-quiet-primary:hover:not(:disabled),
+.btn-quiet-primary:focus-visible:not(:disabled) {
+  background-color: #4B5734;
+  box-shadow: inset 0 0 0 1px rgba(250, 246, 234, 0.35);
+}
+
+.btn-quiet-primary:active:not(:disabled) {
+  background-color: #313A21;
+}
+
+.btn-quiet-primary:disabled {
+  background-color: #E7E2DA;
+  color: #7B6E64;
+  cursor: not-allowed;
+}
+
+/* ============================================================================
+   PORTAL MINIMALIST BUTTON GRAMMAR (ADM & DEV)
+   Prevents oversized 50px blocks inside management toolbars/forms and ensures
+   calm, compact, symmetrical controls across every ADM screen.
+   ============================================================================ */
+[data-portal-reading] button {
+  border-radius: 6px;
+}
+
+[data-portal-reading] .btn-quiet-primary {
+  min-height: 36px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+}
+
+.adm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 36px;
+  padding: 0.375rem 0.75rem;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.adm-btn-primary {
+  background-color: #3E482A;
+  color: #FAF6EA;
+  border: 1px solid #3E482A;
+}
+
+.adm-btn-primary:hover:not(:disabled) {
+  background-color: #4B5734;
+  border-color: #4B5734;
+}
+
+.adm-btn-secondary {
+  background-color: #FFFFFF;
+  color: #2D1C15;
+  border: 1px solid rgba(45, 28, 21, 0.14);
+}
+
+.adm-btn-secondary:hover:not(:disabled) {
+  background-color: #F6EFE6;
+  border-color: rgba(45, 28, 21, 0.24);
+}
+
+.adm-btn-subtle {
+  background-color: #F8F2EA;
+  color: #2D1C15;
+  border: 1px solid rgba(45, 28, 21, 0.1);
+}
+
+.adm-btn-subtle:hover:not(:disabled) {
+  background-color: #EFE5D8;
+}
+
+.adm-btn-danger {
+  background-color: transparent;
+  color: #B91C1C;
+  border: 1px solid rgba(185, 28, 28, 0.22);
+}
+
+.adm-btn-danger:hover:not(:disabled) {
+  background-color: #FEF2F2;
+  border-color: rgba(185, 28, 28, 0.38);
+}
+
+.adm-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Accessible Reading Scale ("Leitura: Grande" in Settings & 1-Tap "Mesa Calma" on Home) */
+html[data-font-scale='large'],
+html.mesa-calma {
+  font-size: 112.5%;
+}
+
+/* Admin-controlled Screen Capture Deterrence Shield */
+html[data-capture-shield='on'] body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html[data-capture-shield='on'] img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+html[data-capture-shield='on'] input,
+html[data-capture-shield='on'] textarea,
+html[data-capture-shield='on'] select,
+html[data-capture-shield='on'] [contenteditable='true'] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* ============================================================================
+   PORTAL READING ERGONOMICS (Admin & Developer — Padrão Academia da Cozinha)
+   100% pure CSS, zero runtime/server cost, screen-only (never affects 80mm print)
+   ============================================================================ */
+@media screen {
+  [data-portal-reading='large'] .text-\[10px\]:not([data-portal-toolbar='true'] *) {
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+  [data-portal-reading='large'] .text-\[11px\]:not([data-portal-toolbar='true'] *) {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+  [data-portal-reading='large'] .text-xs:not([data-portal-toolbar='true'] *) {
+    font-size: 0.875rem;
+    line-height: 1.58;
+  }
+  [data-portal-reading='large'] .text-sm:not([data-portal-toolbar='true'] *) {
+    font-size: 0.96rem;
+    line-height: 1.62;
+  }
+  [data-portal-reading='large'] input:not([type='checkbox']):not([type='radio']):not([type='file']),
+  [data-portal-reading='large'] select,
+  [data-portal-reading='large'] textarea {
+    font-size: 0.925rem;
+    min-height: 44px;
+  }
+
+  [data-portal-reading='extra_large'] .text-\[10px\]:not([data-portal-toolbar='true'] *) {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+  [data-portal-reading='extra_large'] .text-\[11px\]:not([data-portal-toolbar='true'] *) {
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+  [data-portal-reading='extra_large'] .text-xs:not([data-portal-toolbar='true'] *) {
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+  [data-portal-reading='extra_large'] .text-sm:not([data-portal-toolbar='true'] *) {
+    font-size: 1.0625rem;
+    line-height: 1.68;
+  }
+  [data-portal-reading='extra_large'] .text-base:not([data-portal-toolbar='true'] *) {
+    font-size: 1.15rem;
+    line-height: 1.68;
+  }
+  [data-portal-reading='extra_large'] input:not([type='checkbox']):not([type='radio']):not([type='file']),
+  [data-portal-reading='extra_large'] select,
+  [data-portal-reading='extra_large'] textarea {
+    font-size: 1rem;
+    min-height: 46px;
+  }
+
+  /* One-shot subtle tactile feedback when an item is added to the bottom cart bar */
+  @keyframes cartAddedBump {
+    0% {
+      transform: scale(1);
+    }
+    35% {
+      transform: scale(1.07);
+      background-color: #EEF3EB;
+      box-shadow: inset 0 0 0 2px #F0B41E;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .animate-cart-added {
+    animation: cartAddedBump 380ms cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+  }
+
+  /* ============================================================================
+     APP-WIDE NIGHT MODE (Quiet Luxury Periférico — Screen-only, never prints)
+     Applies seamlessly to customer storefront, Settings, modals, ADM & Dev
+     ============================================================================ */
+  html[data-app-theme='dark'] {
+    color-scheme: dark;
+    background-color: #120D0A !important;
+    color: #F5EDE3;
+  }
+
+  html[data-app-theme='dark'] body {
+    background-color: #120D0A !important;
+    color: #F5EDE3;
+  }
+
+  html[data-app-theme='dark'] .bg-gingham-outer,
+  html[data-app-theme='dark'] .bg-gingham-premium-outer {
+    background-color: #100C09 !important;
+    background-image: radial-gradient(
+      ellipse at 50% 18%,
+      rgba(48, 35, 27, 0.42) 0%,
+      rgba(16, 12, 9, 0.96) 100%
+    ) !important;
+  }
+
+  html[data-app-theme='dark'] .bg-gingham-premium,
+  html[data-app-theme='dark'] .bg-gingham-yellow,
+  html[data-app-theme='dark'] .bg-gingham-store-inner,
+  html[data-app-theme='dark'] .bg-operational-canvas {
+    background-color: #18120F !important;
+    background-image: linear-gradient(180deg, #1A1410 0%, #140F0C 100%) !important;
+  }
+
+  html[data-app-theme='dark'] .premium-card-surface,
+  html[data-app-theme='dark'] .bg-premium-frame,
+  html[data-app-theme='dark'] .operational-card {
+    background-color: #221B17 !important;
+    border-color: rgba(245, 237, 227, 0.14) !important;
+  }
+
+  html[data-app-theme='dark'] .seal-cream-halo {
+    background: radial-gradient(
+      circle,
+      rgba(240, 180, 30, 0.16) 0%,
+      rgba(240, 180, 30, 0.06) 46%,
+      rgba(24, 18, 15, 0) 74%
+    ) !important;
+  }
+
+  html[data-app-theme='dark'] [data-portal-theme='dark'],
+  [data-portal-theme='dark'] {
+    background-color: #181310 !important;
+    color: #F3ECE2;
+  }
+
+  html[data-app-theme='dark'] .bg-\[\#FFFFFF\],
+  html[data-app-theme='dark'] .bg-\[\#FFFFFF\]\/92,
+  html[data-app-theme='dark'] .bg-\[\#FFFFFF\]\/95,
+  html[data-app-theme='dark'] .bg-\[\#FCFBF8\],
+  html[data-app-theme='dark'] .bg-white,
+  [data-portal-theme='dark'] .bg-\[\#FFFFFF\],
+  [data-portal-theme='dark'] .bg-\[\#FFFFFF\]\/92,
+  [data-portal-theme='dark'] .bg-\[\#FFFFFF\]\/95 {
+    background-color: #231C18 !important;
+    color: #F5EDE3;
+  }
+
+  html[data-app-theme='dark'] .bg-\[\#FBF7F0\],
+  html[data-app-theme='dark'] .bg-\[\#FBF7F0\]\/55,
+  html[data-app-theme='dark'] .bg-\[\#FDF7ED\],
+  html[data-app-theme='dark'] .bg-\[\#FAF6EA\],
+  html[data-app-theme='dark'] .bg-\[\#FAF7F2\],
+  html[data-app-theme='dark'] .bg-\[\#F8F2EA\],
+  html[data-app-theme='dark'] .bg-\[\#F8F1E7\],
+  html[data-app-theme='dark'] .bg-\[\#F8F3EB\],
+  html[data-app-theme='dark'] .bg-\[\#F5EDE3\],
+  html[data-app-theme='dark'] .bg-\[\#F4F2EC\],
+  html[data-app-theme='dark'] .bg-\[\#F4F1EA\],
+  html[data-app-theme='dark'] .bg-\[\#F3ECE0\],
+  html[data-app-theme='dark'] .bg-\[\#EFE7DC\],
+  html[data-app-theme='dark'] .bg-\[\#EFE8DC\],
+  html[data-app-theme='dark'] .bg-\[\#EFE4D3\],
+  [data-portal-theme='dark'] .bg-\[\#FBF7F0\],
+  [data-portal-theme='dark'] .bg-\[\#FBF7F0\]\/55,
+  [data-portal-theme='dark'] .bg-\[\#FAF6EA\],
+  [data-portal-theme='dark'] .bg-\[\#F8F2EA\],
+  [data-portal-theme='dark'] .bg-\[\#F8F3EB\],
+  [data-portal-theme='dark'] .bg-\[\#EFE7DC\],
+  [data-portal-theme='dark'] .bg-\[\#EFE8DC\] {
+    background-color: #1D1612 !important;
+    color: #EFE6D8;
+  }
+
+  html[data-app-theme='dark'] .bg-\[\#EEF3EB\],
+  html[data-app-theme='dark'] .bg-\[\#EAEFE2\],
+  html[data-app-theme='dark'] .bg-\[\#E1EAD9\],
+  [data-portal-theme='dark'] .bg-\[\#EEF3EB\] {
+    background-color: #252E1E !important;
+    color: #E5EEDB;
+  }
+
+  html[data-app-theme='dark'] .bg-\[\#FBF0CE\],
+  html[data-app-theme='dark'] .bg-\[\#FFF9EC\] {
+    background-color: #302514 !important;
+    color: #FCECC0;
+  }
+
+  html[data-app-theme='dark'] .bg-\[\#FEF2F2\] {
+    background-color: #311919 !important;
+    color: #FECACA;
+  }
+
+  html[data-app-theme='dark'] .text-\[\#2D1C15\],
+  html[data-app-theme='dark'] .text-\[\#1C1917\],
+  html[data-app-theme='dark'] .text-\[\#292524\],
+  [data-portal-theme='dark'] .text-\[\#2D1C15\] {
+    color: #F5EDE3 !important;
+  }
+
+  html[data-app-theme='dark'] .text-\[\#6B4D3E\],
+  html[data-app-theme='dark'] .text-\[\#4F362B\],
+  html[data-app-theme='dark'] .text-\[\#57534E\],
+  html[data-app-theme='dark'] .text-\[\#44403C\],
+  [data-portal-theme='dark'] .text-\[\#6B4D3E\],
+  [data-portal-theme='dark'] .text-\[\#4F362B\] {
+    color: #C7B6A4 !important;
+  }
+
+  html[data-app-theme='dark'] .text-\[\#3E482A\],
+  html[data-app-theme='dark'] .text-\[\#465032\],
+  [data-portal-theme='dark'] .text-\[\#3E482A\] {
+    color: #A9C284 !important;
+  }
+
+  html[data-app-theme='dark'] .text-\[\#9A6E00\],
+  html[data-app-theme='dark'] .text-\[\#7A4F10\],
+  html[data-app-theme='dark'] .text-\[\#B45309\] {
+    color: #F4C344 !important;
+  }
+
+  /* Protect ink contrast inside Mustard Gold & Storefront Category Card Bands */
+  html[data-app-theme='dark'] .bg-\[\#F0B41E\],
+  html[data-app-theme='dark'] .bg-\[\#F0B41E\] .text-\[\#2D1C15\],
+  html[data-app-theme='dark'] .bg-\[\#F0B41E\].text-\[\#2D1C15\],
+  html[data-app-theme='dark'] .bg-premium-gold,
+  html[data-app-theme='dark'] .bg-premium-gold .text-\[\#2D1C15\],
+  html[data-app-theme='dark'] .bg-premium-gold.text-\[\#2D1C15\] {
+    color: #2D1C15 !important;
+  }
+
+  html[data-app-theme='dark'] .menu-band-almoco,
+  html[data-app-theme='dark'] .menu-band-almoco h2,
+  html[data-app-theme='dark'] .menu-band-porcoes,
+  html[data-app-theme='dark'] .menu-band-porcoes *,
+  html[data-app-theme='dark'] .menu-band-bebidas,
+  html[data-app-theme='dark'] .menu-band-bebidas * {
+    color: #FAF6EA !important;
+  }
+
+  /* Protect printable official credentials in authentic parchment & olive palette */
+  html[data-app-theme='dark'] .gerenciador-credenciais-print-target,
+  html[data-app-theme='dark'] .batch-a4-card .bg-\[\#FAF6E8\] {
+    background-color: #FAF6E8 !important;
+    color: #4A2E1B !important;
+  }
+
+  html[data-app-theme='dark'] .batch-a4-card {
+    background-color: #FFFFFF !important;
+    color: #4A2E1B !important;
+  }
+
+  html[data-app-theme='dark'] .gerenciador-credenciais-print-target .text-\[\#4A2E1B\],
+  html[data-app-theme='dark'] .batch-a4-card .text-\[\#4A2E1B\] {
+    color: #4A2E1B !important;
+  }
+
+  html[data-app-theme='dark'] .gerenciador-credenciais-print-target .text-\[\#384718\],
+  html[data-app-theme='dark'] .batch-a4-card .text-\[\#384718\] {
+    color: #384718 !important;
+  }
+
+  html[data-app-theme='dark'] .gerenciador-credenciais-print-target .text-\[\#FAF6EA\],
+  html[data-app-theme='dark'] .batch-a4-card .text-\[\#FAF6EA\] {
+    color: #FAF6EA !important;
+  }
+
+  html[data-app-theme='dark'] .gerenciador-credenciais-print-target .bg-\[\#4B5A23\],
+  html[data-app-theme='dark'] .batch-a4-card .bg-\[\#4B5A23\] {
+    background-color: #4B5A23 !important;
+  }
+
+  html[data-app-theme='dark'] .gerenciador-credenciais-print-target .bg-\[\#FCF9F0\],
+  html[data-app-theme='dark'] .batch-a4-card .bg-\[\#FCF9F0\] {
+    background-color: #FCF9F0 !important;
+  }
+
+  html[data-app-theme='dark'] .gerenciador-credenciais-print-target .text-\[\#2D1C15\],
+  html[data-app-theme='dark'] .batch-a4-card .text-\[\#2D1C15\] {
+    color: #2D1C15 !important;
+  }
+
+  html[data-app-theme='dark'] .gerenciador-credenciais-print-target .text-\[\#6B4D3E\],
+  html[data-app-theme='dark'] .batch-a4-card .text-\[\#6B4D3E\] {
+    color: #6B4D3E !important;
+  }
+
+  html[data-app-theme='dark'] .gerenciador-credenciais-print-target .text-\[\#3E482A\],
+  html[data-app-theme='dark'] .batch-a4-card .text-\[\#3E482A\] {
+    color: #3E482A !important;
+  }
+
+  html[data-app-theme='dark'] .border-\[\#2D1C15\]\/8,
+  html[data-app-theme='dark'] .border-\[\#2D1C15\]\/10,
+  html[data-app-theme='dark'] .border-\[\#2D1C15\]\/12,
+  html[data-app-theme='dark'] .border-\[\#2D1C15\]\/14,
+  html[data-app-theme='dark'] .border-\[\#2D1C15\]\/15,
+  html[data-app-theme='dark'] .border-\[\#2D1C15\]\/18,
+  html[data-app-theme='dark'] .border-\[\#2D1C15\]\/20,
+  html[data-app-theme='dark'] .border-\[\#2D1C15\]\/22,
+  html[data-app-theme='dark'] .border-\[\#2D1C15\]\/25,
+  [data-portal-theme='dark'] .border-\[\#2D1C15\]\/10,
+  [data-portal-theme='dark'] .border-\[\#2D1C15\]\/12,
+  [data-portal-theme='dark'] .border-\[\#2D1C15\]\/14,
+  [data-portal-theme='dark'] .border-\[\#2D1C15\]\/15,
+  [data-portal-theme='dark'] .border-\[\#2D1C15\]\/18,
+  [data-portal-theme='dark'] .border-\[\#2D1C15\]\/20 {
+    border-color: rgba(245, 237, 227, 0.14) !important;
+  }
+
+  html[data-app-theme='dark'] input,
+  html[data-app-theme='dark'] select,
+  html[data-app-theme='dark'] textarea,
+  [data-portal-theme='dark'] input,
+  [data-portal-theme='dark'] select,
+  [data-portal-theme='dark'] textarea {
+    background-color: #1A1410;
+    color: #F5EDE3;
+    border-color: rgba(245, 237, 227, 0.2);
+  }
+
+  html[data-app-theme='dark'] [role='search'] input,
+  [data-portal-theme='dark'] [role='search'] input {
+    background-color: transparent;
+    border-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cart-added {
+    animation: none !important;
+  }
+}
+
+
+

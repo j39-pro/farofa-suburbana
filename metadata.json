@@ -1,0 +1,6 @@
+{
+  "name": "Farofa Suburbana - Gastronomia Periférica",
+  "description": "Farofa Suburbana · Gastronomia Periférica. Comida de verdade, feita na hora, farta e bem montada. Monte sua marmita em segundos — prato do dia ao vivo, favoritos salvos, Pix ou troco às claras, entrega rápida ou retirada.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
